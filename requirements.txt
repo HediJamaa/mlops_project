@@ -4,8 +4,7 @@ scikit-learn
 matplotlib
 jupyter
 mlflow
-fastapi
-uvicorn
+uvicorn[standard]
 joblib
 prefect
 fastapi<0.151

@@ -79,6 +79,24 @@ def evaluate_model_task(model=None):
         main.evaluate_model(model, X_test, y_test)
 
 
+@task(name="Lancer l'API FastAPI")
+def run_api_task():
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "app:app",
+            "--reload",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+        ],
+        check=True,
+    )
+
+
 @flow(name="ml-pipeline-all")
 def all_flow():
     install_dependencies_task()
@@ -113,11 +131,16 @@ def code_flow():
     unit_tests_task()
 
 
+@flow(name="api")
+def api_flow():
+    run_api_task()
+
+
 def main_cli():
     parser = argparse.ArgumentParser(description="Lancement des flows Prefect")
     parser.add_argument(
         "--flow",
-        choices=["all", "train", "evaluate", "code"],
+        choices=["all", "train", "evaluate", "code", "api"],
         required=True,
         help="Flow à exécuter",
     )
@@ -131,6 +154,8 @@ def main_cli():
         evaluate_flow()
     elif selected_flow == "code":
         code_flow()
+    elif selected_flow == "api":
+        api_flow()
 
 
 if __name__ == "__main__":

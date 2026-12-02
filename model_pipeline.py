@@ -53,3 +53,6 @@ def save_model(model, model_path="classifier.joblib"):
 def load_model(model_path="classifier.joblib"):
     """Charge un modèle enregistré."""
     return joblib.load(model_path)
+
+def predict(model, data):
+    return model.predict(data)
